@@ -26,11 +26,11 @@ $resultadosTFG = @(foreach ($pruebaTFG in $pruebasTFG) {
     [pscustomobject]@{
         Servicio = $pruebaTFG.Servicio
         Destino = $pruebaTFG.IP
-        Origen = [string]$conexionTFG.SourceAddress
+        Origen = [string]$conexionTFG.SourceAddress.IPAddress
         Puerto = $pruebaTFG.Puerto
         Esperado = $pruebaTFG.Esperado
         Obtenido = [bool]$conexionTFG.TcpTestSucceeded
-        Cumple = (($conexionTFG.TcpTestSucceeded -eq $pruebaTFG.Esperado) -and ([string]$conexionTFG.SourceAddress -eq '192.168.40.100'))
+        Cumple = (($conexionTFG.TcpTestSucceeded -eq $pruebaTFG.Esperado) -and ([string]$conexionTFG.SourceAddress.IPAddress -eq '192.168.40.100'))
     }
 })
 $resultadosTFG | Format-Table -AutoSize
