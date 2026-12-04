@@ -1,0 +1,33 @@
+# Credenciales y claves
+.env*
+*.key
+*.pem
+*.pfx
+*.p12
+id_*
+*ed25519*
+client.keys
+*password*
+wazuh-install-files.tar
+config.xml
+wg*.conf
+
+# Maquinas virtuales, imagenes y respaldos
+*.vmdk
+*.vmx
+*.vmem
+*.vmsn
+*.vmss
+*.nvram
+*.vhd
+*.vhdx
+*.iso
+*.zip
+*.rar
+*.tar
+*.tar.gz
+WindowsImageBackup/
+
+# Registros y temporales
+*.log
+*.tmp
