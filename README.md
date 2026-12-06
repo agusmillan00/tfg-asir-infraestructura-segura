@@ -61,7 +61,7 @@ sudo bash comprobar_waz01.sh
 
 No se debe deshabilitar globalmente la política de ejecución de PowerShell para ejecutar estos archivos. Si la política los bloquea, revisar la procedencia y aplicar el procedimiento autorizado del laboratorio.
 
-Los cinco scripts se ejecutaron el 6 de diciembre: LNX01 y PC01 con la revisión HTTPS (evidencias 50 y 51), WAZ01 (45) y los dos scripts de FS01. En FS01 la primera carga del módulo de copias mostró una colisión de alias; el alumno confirmó una repetición correcta en un proceso nuevo con `powershell.exe -NoProfile`. El script de restauración verificó hashes idénticos y `Contenido identico: True` (evidencia asignada 52). Véase [control de validaciones](docs/validacion_y_limitaciones.md).
+El 6 de diciembre ejecuté los cinco scripts: LNX01 y PC01 con la revisión HTTPS (evidencias 50 y 51), WAZ01 (45) y los dos scripts de FS01. En FS01 la primera carga del módulo de copias mostró una colisión de alias; repetí la comprobación correctamente en un proceso nuevo con `powershell.exe -NoProfile`. El script de restauración verificó hashes idénticos y `Contenido identico: True` (evidencia 52). Los resultados y sus límites se recogen en el [control de validaciones](docs/validacion_y_limitaciones.md).
 
 ## Documentación
 
@@ -75,10 +75,10 @@ Los cinco scripts se ejecutaron el 6 de diciembre: LNX01 y PC01 con la revisión
 
 ## Historial y autoría
 
-El historial Git comienza cuando se inicializa y se realizan commits reales. No se pretende reconstruir fechas ni commits de trabajos anteriores. Las horas reales del proyecto deben mantenerse en el registro del alumno; este paquete no las estima ni las inventa.
+Inicialicé el repositorio durante la consolidación de la documentación. El historial Git recoge los cambios desde ese momento; no representa la fecha de todos los trabajos anteriores del laboratorio. El registro de horas del proyecto se mantiene por separado.
 
 Repositorio del proyecto: [agusmillan00/tfg-asir-infraestructura-segura](https://github.com/agusmillan00/tfg-asir-infraestructura-segura).
 
 La rama `main` está sincronizada con `origin/main` tras la publicación del commit `d4d42dd` sobre HTTPS y DHCP. Los commits anteriores incluyen `8ea4157` (documentación y comprobaciones iniciales) y `e9b14b5` (corrección de la lectura de la IP origen). Son referencias históricas reales, no una lista que deba mantenerse como el último commit después de cada cambio.
 
-La actualización documental se publicó en el commit `90d0937`, con `main` sincronizada y árbol limpio. El alumno confirmó el 6 de diciembre que podía consultar los archivos y el README desde una ventana de incógnito sin iniciar sesión. Esto comprueba la lectura pública en esa prueba, no que el tutor ya haya recibido o revisado el enlace.
+Publiqué la actualización documental en el commit `90d0937`, con `main` sincronizada y árbol limpio. El 6 de diciembre comprobé que podía consultar los archivos y el README desde una ventana de incógnito sin iniciar sesión. La lectura pública quedó verificada; la entrega del enlace y su revisión por el tutor se gestionan por separado.

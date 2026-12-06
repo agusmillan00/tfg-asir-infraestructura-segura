@@ -25,8 +25,8 @@ Se mantiene la numeración global del proyecto. No se necesitan capturas de cada
 | 51 | `06_Red_Firewall/51_pc01_script_segmentacion_y_https.png` | Siete pruebas TCP conformes, HTTPS correcto y política Restricted restaurada |
 | 52 | `10_Copias_Seguridad/52_fs01_script_restauracion_sha256.png` | Script de FS01: rutas original y recuperada, SHA-256 idéntico y Contenido identico: True |
 
-Este índice registra los nombres y rutas indicados al alumno. Verificar que los archivos existen y conservan contenido legible antes de enlazarlos en la memoria. Las salidas revisadas en la conversación no prueban que cada imagen esté guardada bajo ese nombre en el ordenador del alumno.
+He organizado las evidencias con numeración global y rutas dentro de la carpeta del proyecto. Antes de incorporarlas a la memoria, debo comprobar que cada archivo está guardado con el nombre indicado y conserva un contenido legible. La lista recoge la organización prevista, no un inventario automático de los archivos existentes.
 
-Para el repositorio puede bastar una selección de resultados de intranet, Wazuh, restauración y segmentación; no es necesario duplicar todas las capturas intermedias. Las imágenes no se incorporan automáticamente al repositorio con este parche. Conservar las evidencias anteriores como historial de las fases correspondientes, no como prueba de que el servicio sigue en HTTP ni de que el script antiguo es la revisión final.
+Para el repositorio he previsto una selección de resultados de intranet, Wazuh, restauración y segmentación, sin duplicar todas las capturas intermedias. Las imágenes se incorporan por separado. Las evidencias anteriores documentan las fases correspondientes; para el estado final de HTTPS y los scripts utilizo las pruebas más recientes.
 
-Antes de copiar una imagen, revisar contraseñas, tokens, claves privadas, códigos de recuperación, correos personales y pestañas ajenas al laboratorio. No recrear una captura para fingir que una prueba se realizó.
+Antes de publicar una imagen, es necesario revisar que no muestre contraseñas, tokens, claves privadas, códigos de recuperación, correos personales ni pestañas ajenas al laboratorio. Las capturas deben conservar el resultado real de cada prueba.

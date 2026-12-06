@@ -18,7 +18,7 @@ Se documenta únicamente el entorno del TFG. Las máquinas de otras prácticas q
 | WAZ01 | `192.168.30.40/24` | Ubuntu Server 24.04.5 LTS; componentes centrales Wazuh |
 | TFG-PC01 / Windows PC-ADM01 | `192.168.40.100/24`, reserva DHCP | Cliente Windows 11 del dominio; agente Wazuh tfg-pc01 |
 
-LNX01 y WAZ01 utilizan `ens33`, gateway `192.168.30.1`, DNS `192.168.30.10` y dominio de búsqueda `corp.empresa.test`. Se conectan a VMnet3. No se presupone el número de VMnet usado por las demás interfaces sin comprobarlo en VMware.
+LNX01 y WAZ01 utilizan `ens33`, gateway `192.168.30.1`, DNS `192.168.30.10` y dominio de búsqueda `corp.empresa.test`. Se conectan a VMnet3. La correspondencia de las demás interfaces con redes VMnet queda pendiente de una comprobación específica en VMware.
 
 PC01 recibe DHCP de Kea en FW01 (`192.168.40.1`). Se reservó `.100` para la MAC `00:0c:29:96:44:43`, hostname `pc-adm01`, y el rango dinámico de OPT1 quedó en `192.168.40.101 - 192.168.40.199`. Se conservaron gateway `192.168.40.1`, DNS `192.168.30.10` y dominio `corp.empresa.test`. El nombre de la VM, el hostname de Windows y el nombre del agente Wazuh no son el mismo identificador.
 
@@ -49,6 +49,6 @@ Las reglas de permiso se colocan antes del bloqueo hacia la red de servidores. N
 
 El alias `WAZUH_AGENT_PORTS`, tipo Ports, contiene `1514:1515`.
 Las pruebas negativas de TCP no identifican por sí solas el dispositivo que deniega el acceso; revisar reglas y logs si se necesita atribuir el bloqueo.
-Las excepciones previas de DNS, servicios de dominio y SMB se conservan; este documento no inventa el contenido exacto del alias `AD_PORTS`.
+Las excepciones previas de DNS, servicios de dominio y SMB se conservan. El desglose exacto del alias `AD_PORTS` no se recoge en esta revisión.
 
 La administración desde el host físico conectado a VMnet3 puede alcanzar directamente la LAN de servidores: las reglas de OPT1 no filtran ese trayecto. No se ha documentado una política UFW adicional en estas dos VMs.

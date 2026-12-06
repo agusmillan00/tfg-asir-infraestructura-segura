@@ -31,7 +31,7 @@ Antes de cualquier modificación de SSH: conservar una sesión abierta, disponer
 ## HTTPS y CA de laboratorio
 
 - Detalles y caducidades: [HTTPS y reserva DHCP](https_y_reserva_dhcp.md).
-- La clave privada cifrada de la CA se conserva fuera del repositorio y no se copia al servidor web ni al cliente. No se ha acreditado un respaldo offline de esa clave.
+- Conservo la clave privada cifrada de la CA fuera del repositorio, sin copiarla al servidor web ni al cliente. La comprobación de un respaldo offline de esa clave queda pendiente.
 - La clave de Nginx permanece en `/etc/ssl/tfg-intranet/intranet.key.pem`, con permisos `600 root:root`. No lleva contraseña para permitir el arranque automático del servicio.
 - En PC01 se importa únicamente el certificado público de la CA, tras comparar su SHA-256 entre origen y destino, en `Cert:\LocalMachine\Root`.
 - No se ha añadido esa confianza al ordenador físico ni distribuido por GPO. No hay renovación automática ni servicio de revocación CRL/OCSP en esta PKI de laboratorio.
@@ -41,7 +41,7 @@ Antes de cualquier modificación de SSH: conservar una sesión abierta, disponer
 
 - VM: TFG-PC01; Windows: PC-ADM01; agente Wazuh: tfg-pc01. IP reservada: `192.168.40.100`.
 - Conservar la reserva DHCP al utilizar reglas que identifican al cliente por IP. No ampliar permisos a toda OPT1 únicamente para ocultar un cambio de dirección.
-- Para la prueba autorizada se aplicó `RemoteSigned` solo a `Process`, guardando su valor anterior y restaurándolo en `finally`. La política efectiva final observada fue `Restricted`.
+- Para ejecutar la prueba en PC01 apliqué `RemoteSigned` solo a `Process`, guardé su valor anterior y lo restauré en `finally`. La política efectiva final fue `Restricted`.
 - No se cambiaron GPO ni las políticas persistentes `CurrentUser`/`LocalMachine`, ni se utilizó `Bypass`.
 - Si una directiva administrada bloquea una ejecución posterior, detenerse y revisarla; no sustituir este procedimiento por una desactivación global de controles.
 

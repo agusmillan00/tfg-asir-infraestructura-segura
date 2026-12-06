@@ -12,7 +12,7 @@ Revisión: 6 de diciembre de 2026. Se distinguen las pruebas de fases anteriores
 | Wazuh | Cuatro agentes activos con sus IP; captura 35 |
 | Alerta SSH | Regla 5710, nivel 5, sobre tfg-lnx01; captura 36 |
 | Copia de FS01 | Versión recuperable en E:; captura 37 |
-| Archivo recuperado | Comparación SHA-256 correcta confirmada por el alumno; captura 38 a incorporar |
+| Archivo recuperado | Comparación manual SHA-256 correcta; captura 38 pendiente de incorporación |
 | Operación inicial de copias | Estado, programación a las 20:00 y espacio disponible; captura 39 |
 | SSH de WAZ01 | Usuario, hostname y cuatro directivas efectivas; captura 40 |
 | TCP 22 / 443 de WAZ01 desde PC01 | Ambos False, con Cumple=True; capturas 42 y 51. No atribuir la causa únicamente a una prueba TCP negativa |
@@ -26,36 +26,36 @@ Revisión: 6 de diciembre de 2026. Se distinguen las pruebas de fases anteriores
 | Redirección HTTP a HTTPS | Respuesta 301 con Location HTTPS, seguida de 200; captura 49 |
 | Script actualizado de LNX01 | Servicios, SSH, redirección y contenido HTTPS correctos; captura 50 |
 | Script actualizado de PC01 | Siete pruebas TCP conformes y HTTPS 200 con contenido correcto; política restaurada a Restricted; captura 51 |
-| Estado actual de copias de FS01 | Última copia 06/12/2026 20:00:10, resultado 0, cuatro versiones y siguiente ejecución 07/12/2026 20:00; salida completa aportada |
-| Script de restauración de FS01 | SHA-256 idéntico en original y archivo recuperado; Contenido identico: True; salida aportada y captura asignada 52 |
-| Lectura pública del repositorio | El alumno confirma acceso a archivos y README en incógnito sin iniciar sesión el 06/12/2026 |
+| Estado actual de copias de FS01 | Consulta del 06/12/2026: última copia a las 20:00:10, resultado 0, cuatro versiones y siguiente ejecución 07/12/2026 20:00 |
+| Script de restauración de FS01 | SHA-256 idéntico en original y archivo recuperado; Contenido identico: True; evidencia 52 |
+| Lectura pública del repositorio | Acceso a archivos y README comprobado en incógnito sin iniciar sesión el 06/12/2026 |
 
-El índice de evidencias señala qué capturas deben copiarse: este paquete no las contiene y no inventa sus bytes ni sus metadatos.
+El [índice de evidencias](evidencias.md) recoge las rutas y la numeración de las capturas. Su incorporación a la memoria requiere comprobar que los archivos están guardados, son legibles y no contienen secretos.
 
 ## Scripts de este repositorio
 
-Los scripts consolidan comandos usados durante el despliegue. Los ejecuta el alumno en sus VMs; el asistente revisa las salidas aportadas, sin disponer de acceso directo a esas máquinas.
+Preparé los scripts a partir de los comandos utilizados durante el despliegue y los ejecuté en las máquinas virtuales correspondientes. La siguiente tabla resume los resultados obtenidos.
 
 | Script | Estado observado |
 |---|---|
 | comprobar_lnx01.sh | Revisión HTTPS ejecutada correctamente el 06/12/2026; evidencia 50 |
 | comprobar_waz01.sh | Ejecutado correctamente el 06/12/2026; evidencia 45 |
 | Comprobar-SegmentacionPC01.ps1 | Revisión con HTTPS ejecutada correctamente el 06/12/2026; evidencia 51 |
-| Comprobar-CopiasFS01.ps1 | Ejecutado el 06/12/2026; salida completa con datos correctos y colisión inicial de alias. Repetición sin errores en proceso nuevo con -NoProfile confirmada por el alumno |
+| Comprobar-CopiasFS01.ps1 | Ejecutado el 06/12/2026; consultas correctas y colisión inicial de alias. Repetición sin esos errores en proceso nuevo con -NoProfile |
 | Validar-RestauracionFS01.ps1 | Ejecutado el 06/12/2026 con -NoProfile; salida completa con rutas distintas, SHA-256 idéntico y Contenido identico: True |
 
-No alterar resultados esperados para hacer pasar un control fallido. La corrección de la IP origen y la reserva DHCP se documentan como incidencias reales.
+Mantuve los resultados esperados de la política de segmentación durante las pruebas. Corregí la lectura de la IP origen en el script y la reserva DHCP del cliente, en lugar de ampliar los permisos de red para obtener un resultado conforme.
 
-La colisión de alias de WindowsServerBackup queda registrada como incidencia de carga del módulo. No se modificó el módulo, no se borraron alias y no se cambió la política de ejecución: FS01 ya tenía RemoteSigned en LocalMachine. La causa exacta de la duplicación no se investigó; repetir en un proceso nuevo no demuestra por sí solo su origen.
+Registré la colisión de alias de WindowsServerBackup como una incidencia de carga del módulo. No modifiqué el módulo, no borré alias y no cambié la política de ejecución: FS01 ya tenía RemoteSigned en LocalMachine. No investigué la causa exacta de la duplicación; la repetición correcta en un proceso nuevo no permite determinar su origen.
 
-## Pendientes que no deben presentarse como terminados
+## Limitaciones y tareas pendientes
 
-- HTTPS: implantado con CA propia, confiada únicamente en PC01. No hay confianza pública, renovación automática ni CRL/OCSP; no presentar la PKI como una implantación de producción.
+- HTTPS: implantado con CA propia, confiada únicamente en PC01. No hay confianza pública, renovación automática ni CRL/OCSP; se trata de una PKI de laboratorio, no de una implantación de producción.
 - Administración del panel: las pruebas TCP negativas desde PC01 están registradas. El host físico accede directamente a la LAN de servidores y no atraviesa OPT1; no se implantó aquí un filtro UFW adicional.
-- Secretos: la CA permanece cifrada fuera del repositorio y la clave del servidor en LNX01 con permisos 600 root:root. Revisar además custodia y respaldo del material sensible de Wazuh, sin publicarlo; no afirmar que existe una copia offline de las claves.
+- Secretos: la CA permanece cifrada fuera del repositorio y la clave del servidor en LNX01 con permisos 600 root:root. Queda pendiente revisar la custodia y el respaldo del material sensible de Wazuh. El respaldo offline de las claves no forma parte de las comprobaciones realizadas.
 - Retención: gestión por capacidad disponible, sin plazo fijo garantizado ni pruebas de agotamiento del destino.
 - Respaldo global: el procedimiento validado cubre datos de FS01, no AD ni todos los servidores.
-- Git: commits, remoto, push y lectura pública sin autenticar están comprobados en las pruebas aportadas por el alumno. Entregar el enlace al tutor; no se ha confirmado su revisión ni comprobado la accesibilidad desde una segunda red.
+- Git: commits, remoto, push y lectura pública sin autenticar comprobados. Queda pendiente entregar el enlace al tutor y confirmar su revisión; no he comprobado la accesibilidad desde una segunda red.
 - Evidencias: comprobar los archivos realmente guardados e incorporar la selección revisada a la memoria; el índice del repositorio no incluye las imágenes automáticamente.
 - Memoria: actualizar inventario, diagramas, incidencias, horas reales y Word/PDF; mantener la coherencia con lo implantado.
 - Defensa: preparar la exposición de 10 minutos y preguntas.

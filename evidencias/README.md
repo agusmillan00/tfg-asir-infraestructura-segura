@@ -1,8 +1,8 @@
 # Capturas revisadas
 
-Esta carpeta se entrega sin imagenes. Copiar aqui solo evidencias reales seleccionadas y revisadas, manteniendo sus nombres y numeracion.
+Esta carpeta esta destinada a las evidencias seleccionadas del laboratorio. Las imagenes se incorporan por separado, conservando sus nombres y numeracion.
 
 El indice y las rutas de origen estan en `docs/evidencias.md`.
-Seleccion inicial sugerida: 34 (intranet), 35 (agentes), 36 (alerta), 38 (hash de recuperacion) y 40 (SSH WAZ01).
+La seleccion debe incluir resultados de intranet, agentes y alertas Wazuh, recuperacion de archivos y segmentacion. Para el estado final de HTTPS y los scripts, se utilizan las comprobaciones mas recientes.
 
 Antes de publicar: comprobar legibilidad y ausencia de contrasenas, tokens, claves privadas y datos personales innecesarios. No copiar archivos de instalacion de Wazuh, discos de VM o respaldos.
