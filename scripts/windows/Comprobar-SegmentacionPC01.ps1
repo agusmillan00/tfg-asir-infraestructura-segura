@@ -14,6 +14,7 @@ if (-not ($dnsTFG | Where-Object IPAddress -eq '192.168.30.30')) {
 
 $pruebasTFG = @(
     @{ Servicio = 'Intranet HTTP'; IP = '192.168.30.30'; Puerto = 80; Esperado = $true }
+    @{ Servicio = 'Intranet HTTPS'; IP = '192.168.30.30'; Puerto = 443; Esperado = $true }
     @{ Servicio = 'SSH LNX01'; IP = '192.168.30.30'; Puerto = 22; Esperado = $false }
     @{ Servicio = 'Agente Wazuh'; IP = '192.168.30.40'; Puerto = 1514; Esperado = $true }
     @{ Servicio = 'Registro Wazuh'; IP = '192.168.30.40'; Puerto = 1515; Esperado = $true }
@@ -39,3 +40,12 @@ if ($resultadosTFG | Where-Object { -not $_.Cumple }) {
 }
 Write-Output 'OK: DNS y pruebas TCP desde PC01 coinciden con la politica esperada.'
 Write-Output 'Un puerto inaccesible por si solo no identifica la causa: revisar reglas/logs si se requiere atribuir el bloqueo.'
+
+# Requiere la CA del laboratorio instalada previamente en PC01.
+# No se omite ni se modifica la validacion de certificados de Windows.
+$webTFG = Invoke-WebRequest -Uri 'https://intranet.corp.empresa.test/' -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 20 -ErrorAction Stop
+if (($webTFG.StatusCode -ne 200) -or
+    (-not ([string]$webTFG.Content).Contains('<h1>Intranet corporativa</h1>'))) {
+    throw 'HTTPS no devuelve 200 con el contenido esperado de la intranet.'
+}
+Write-Output 'OK: HTTPS devuelve 200 con certificado aceptado por Windows y contenido correcto.'
