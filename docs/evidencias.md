@@ -23,6 +23,7 @@ Se mantiene la numeración global del proyecto. No se necesitan capturas de cada
 | 49 | `08_Linux_Intranet/49_intranet_redireccion_http_a_https.png` | HTTP 301 hacia HTTPS y respuesta 200 |
 | 50 | `08_Linux_Intranet/50_lnx01_script_validacion_https.png` | Script actualizado de LNX01 satisfactorio |
 | 51 | `06_Red_Firewall/51_pc01_script_segmentacion_y_https.png` | Siete pruebas TCP conformes, HTTPS correcto y política Restricted restaurada |
+| 52 | `10_Copias_Seguridad/52_fs01_script_restauracion_sha256.png` | Script de FS01: rutas original y recuperada, SHA-256 idéntico y Contenido identico: True |
 
 Este índice registra los nombres y rutas indicados al alumno. Verificar que los archivos existen y conservan contenido legible antes de enlazarlos en la memoria. Las salidas revisadas en la conversación no prueban que cada imagen esté guardada bajo ese nombre en el ordenador del alumno.
 

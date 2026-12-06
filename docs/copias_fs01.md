@@ -28,6 +28,23 @@ Una consulta posterior confirmó la ejecución automática programada del 4 de d
 
 Esto demuestra una ejecución automática real y dos versiones disponibles en esa fecha. No acredita por sí solo las ejecuciones de días posteriores ni una retención fija; volver a consultar el estado actual en FS01.
 
+La ejecución de `Comprobar-CopiasFS01.ps1` del 6 de diciembre a las 21:02 mostró:
+
+| Campo | Resultado observado |
+|---|---|
+| LastSuccessfulBackupTime / LastBackupTime | 06/12/2026 20:00:10, hora local |
+| LastBackupResultHR / LastBackupResultDetailedHR | 0 / 0 |
+| NumberOfVersions | 4 |
+| NextBackupTime | 07/12/2026 20:00:00 |
+| Operación en curso | NoOperationInProgress |
+| Origen, destino y horario | D: DATOS; E: BACKUP_FS01; 20:00 |
+| Tamaño / espacio libre de E: | 64 406 679 552 / 60 999 962 624 bytes |
+| Versiones adicionales | `12/06/2026-18:16` y `12/06/2026-19:00` |
+
+El catálogo aportado no incluye una versión del 5 de diciembre. No se determinó la causa ni se atribuye automáticamente a un fallo o al apagado de la VM.
+
+La primera ejecución mostró dos errores `AliasAlreadyExists` al importar WindowsServerBackup, aunque completó las consultas. Se repitió el mismo script en un proceso nuevo con `powershell.exe -NoProfile -File`; el alumno confirmó que salió bien. No se alteró el módulo ni la política RemoteSigned ya existente en FS01, y no se estableció la causa exacta de la duplicación de alias.
+
 ## Recuperación realizada
 
 Archivo de prueba: `D:\DatosEmpresa\Comun\prueba_restauracion_tfg.txt`.
@@ -47,7 +64,14 @@ wbadmin start recovery -version:12/04/2026-17:33 -itemType:File -items:"D:\Datos
 
 El script `scripts/windows/Validar-RestauracionFS01.ps1` solo comprueba los archivos existentes. No vuelve a lanzar la recuperación ni borra datos.
 
-La ejecución completa de ese script y de `Comprobar-CopiasFS01.ps1` todavía está pendiente de registrar. Las consultas y la comparación manuales ya realizadas se mantienen como pruebas distintas.
+Los dos scripts consolidados se ejecutaron el 6 de diciembre. `Validar-RestauracionFS01.ps1` mostró estas rutas y el mismo SHA-256:
+
+- Original: `D:\DatosEmpresa\Comun\prueba_restauracion_tfg.txt`.
+- Recuperado: `C:\TFG_Restauracion\prueba_restauracion_tfg.txt`.
+- SHA-256: `43F21FBFDB7ADD0164E7CA94201C23B903ED975231BC95C92F0DCA8216436A5A`.
+- Resultado: `Contenido identico: True` (captura asignada 52; comprobar su archivo antes de incorporarla).
+
+Esta ejecución solo comparó los archivos existentes; no creó otra copia ni volvió a ejecutar la recuperación histórica. Las pruebas manuales anteriores se mantienen como evidencias distintas.
 
 ## Operación y límites
 

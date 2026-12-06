@@ -16,7 +16,7 @@ Repositorio de documentación, configuraciones revisadas y comprobaciones del la
 - Wazuh central en WAZ01 y cuatro agentes activos: LNX01, DC01, FS01 y PC01.
 - Detección real de un intento SSH con usuario inexistente: regla 5710, nivel 5.
 - Copia diaria del volumen de datos de FS01 a un disco virtual separado; recuperación de un archivo a una ubicación alternativa y comparación SHA-256 realizada en el laboratorio.
-- Ejecución automática de la copia de las 20:00 del 4 de diciembre comprobada con resultado 0 y dos versiones disponibles.
+- Copia de FS01 del 6 de diciembre a las 20:00:10 comprobada con resultado 0 y cuatro versiones disponibles; programación diaria a las 20:00.
 
 Estos resultados no equivalen a una auditoría completa ni a una recuperación integral de toda la infraestructura. Las limitaciones se recogen en [validación y pendientes](docs/validacion_y_limitaciones.md).
 
@@ -61,7 +61,7 @@ sudo bash comprobar_waz01.sh
 
 No se debe deshabilitar globalmente la política de ejecución de PowerShell para ejecutar estos archivos. Si la política los bloquea, revisar la procedencia y aplicar el procedimiento autorizado del laboratorio.
 
-Los scripts actualizados de LNX01 y PC01 se ejecutaron correctamente el 6 de diciembre (evidencias 50 y 51). El script de WAZ01 también se ejecutó correctamente (45). Las comprobaciones manuales de copia y recuperación de FS01 están realizadas, pero la ejecución de sus dos scripts consolidados sigue pendiente de registrar. Véase [control de validaciones](docs/validacion_y_limitaciones.md).
+Los cinco scripts se ejecutaron el 6 de diciembre: LNX01 y PC01 con la revisión HTTPS (evidencias 50 y 51), WAZ01 (45) y los dos scripts de FS01. En FS01 la primera carga del módulo de copias mostró una colisión de alias; el alumno confirmó una repetición correcta en un proceso nuevo con `powershell.exe -NoProfile`. El script de restauración verificó hashes idénticos y `Contenido identico: True` (evidencia asignada 52). Véase [control de validaciones](docs/validacion_y_limitaciones.md).
 
 ## Documentación
 
@@ -81,4 +81,4 @@ Repositorio del proyecto: [agusmillan00/tfg-asir-infraestructura-segura](https:/
 
 La rama `main` está sincronizada con `origin/main` tras la publicación del commit `d4d42dd` sobre HTTPS y DHCP. Los commits anteriores incluyen `8ea4157` (documentación y comprobaciones iniciales) y `e9b14b5` (corrección de la lectura de la IP origen). Son referencias históricas reales, no una lista que deba mantenerse como el último commit después de cada cambio.
 
-Comprobar el acceso público y el acceso del tutor desde una sesión sin autenticar antes de la entrega; un `git push` autenticado no demuestra por sí solo esa accesibilidad.
+La actualización documental se publicó en el commit `90d0937`, con `main` sincronizada y árbol limpio. El alumno confirmó el 6 de diciembre que podía consultar los archivos y el README desde una ventana de incógnito sin iniciar sesión. Esto comprueba la lectura pública en esa prueba, no que el tutor ya haya recibido o revisado el enlace.
