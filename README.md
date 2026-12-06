@@ -1,7 +1,7 @@
 # Infraestructura empresarial segura — TFG ASIR
 
 Autor: Agustín Millán. Entorno de laboratorio en VMware.
-Estado documentado: 4 de diciembre de 2026.
+Estado documentado: 6 de diciembre de 2026.
 
 Repositorio de documentación, configuraciones revisadas y comprobaciones del laboratorio. No contiene máquinas virtuales, copias de seguridad, contraseñas ni claves privadas.
 
@@ -9,11 +9,14 @@ Repositorio de documentación, configuraciones revisadas y comprobaciones del la
 
 - Dominio `corp.empresa.test`, AD DS/DNS, grupos AGDLP, recursos compartidos y GPO: trabajo de las fases anteriores del TFG.
 - Segmentación entre servidores y clientes mediante OPNsense; acceso remoto WireGuard validado en una fase anterior.
-- Intranet estática en Nginx, alojada en TFG-LNX01 y accesible por nombre desde PC01.
+- Intranet estática en Nginx, alojada en TFG-LNX01, con HTTPS validado desde PC01 y redirección HTTP 301 hacia HTTPS.
+- CA propia del laboratorio, confiada únicamente en PC01; no es un certificado de confianza pública.
+- Reserva DHCP de PC01 en `192.168.40.100`, conservando DNS de dominio y las excepciones de firewall específicas.
 - SSH por clave en LNX01 y WAZ01, sin acceso root ni autenticación por contraseña.
 - Wazuh central en WAZ01 y cuatro agentes activos: LNX01, DC01, FS01 y PC01.
 - Detección real de un intento SSH con usuario inexistente: regla 5710, nivel 5.
 - Copia diaria del volumen de datos de FS01 a un disco virtual separado; recuperación de un archivo a una ubicación alternativa y comparación SHA-256 realizada en el laboratorio.
+- Ejecución automática de la copia de las 20:00 del 4 de diciembre comprobada con resultado 0 y dos versiones disponibles.
 
 Estos resultados no equivalen a una auditoría completa ni a una recuperación integral de toda la infraestructura. Las limitaciones se recogen en [validación y pendientes](docs/validacion_y_limitaciones.md).
 
@@ -22,10 +25,10 @@ Estos resultados no equivalen a una auditoría completa ni a una recuperación i
 | Ruta | Contenido |
 |---|---|
 | `docs/` | Inventario, red, copias, validaciones, evidencias y operación |
-| `config/nginx/` | Bloque de servidor de la intranet |
+| `config/nginx/` | HTTPS de la intranet y redirección desde HTTP |
 | `config/ssh/` | Directivas de endurecimiento verificadas |
-| `scripts/linux/` | Comprobaciones de servicios y SSH; no aplican cambios |
-| `scripts/windows/` | Comprobaciones de segmentación, copias y restauración |
+| `scripts/linux/` | Comprobaciones de servicios, SSH y HTTPS; no aplican cambios |
+| `scripts/windows/` | Comprobaciones de segmentación, HTTPS, copias y restauración |
 | `evidencias/` | Instrucciones para incorporar capturas revisadas |
 
 ## Uso seguro
@@ -48,6 +51,7 @@ sudo bash comprobar_waz01.sh
 
 ```powershell
 # En PC01 (192.168.40.100), desde la carpeta que contenga el script:
+# Requiere la CA de laboratorio previamente instalada y verificada.
 .\Comprobar-SegmentacionPC01.ps1
 
 # En FS01, PowerShell como administrador:
@@ -57,11 +61,12 @@ sudo bash comprobar_waz01.sh
 
 No se debe deshabilitar globalmente la política de ejecución de PowerShell para ejecutar estos archivos. Si la política los bloquea, revisar la procedencia y aplicar el procedimiento autorizado del laboratorio.
 
-Los comandos base se ejecutaron durante la implantación; los archivos de script de este paquete son una consolidación posterior. Su ejecución completa en las VMs debe registrarse sin inventar resultados. Véase [control de validaciones](docs/validacion_y_limitaciones.md).
+Los scripts actualizados de LNX01 y PC01 se ejecutaron correctamente el 6 de diciembre (evidencias 50 y 51). El script de WAZ01 también se ejecutó correctamente (45). Las comprobaciones manuales de copia y recuperación de FS01 están realizadas, pero la ejecución de sus dos scripts consolidados sigue pendiente de registrar. Véase [control de validaciones](docs/validacion_y_limitaciones.md).
 
 ## Documentación
 
 - [Inventario y comunicaciones](docs/inventario_y_red.md)
+- [HTTPS y reserva DHCP de PC01](docs/https_y_reserva_dhcp.md)
 - [Copias y recuperación de FS01](docs/copias_fs01.md)
 - [Validaciones y limitaciones](docs/validacion_y_limitaciones.md)
 - [Índice de evidencias](docs/evidencias.md)
@@ -72,4 +77,8 @@ Los comandos base se ejecutaron durante la implantación; los archivos de script
 
 El historial Git comienza cuando se inicializa y se realizan commits reales. No se pretende reconstruir fechas ni commits de trabajos anteriores. Las horas reales del proyecto deben mantenerse en el registro del alumno; este paquete no las estima ni las inventa.
 
-El acceso remoto al repositorio y su URL todavía deben configurarse. No se incluye una URL ficticia.
+Repositorio del proyecto: [agusmillan00/tfg-asir-infraestructura-segura](https://github.com/agusmillan00/tfg-asir-infraestructura-segura).
+
+La rama `main` está sincronizada con `origin/main` tras la publicación del commit `d4d42dd` sobre HTTPS y DHCP. Los commits anteriores incluyen `8ea4157` (documentación y comprobaciones iniciales) y `e9b14b5` (corrección de la lectura de la IP origen). Son referencias históricas reales, no una lista que deba mantenerse como el último commit después de cada cambio.
+
+Comprobar el acceso público y el acceso del tutor desde una sesión sin autenticar antes de la entrega; un `git push` autenticado no demuestra por sí solo esa accesibilidad.

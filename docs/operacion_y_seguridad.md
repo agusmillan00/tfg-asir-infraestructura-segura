@@ -22,11 +22,28 @@ Antes de cualquier modificación de SSH: conservar una sesión abierta, disponer
 
 - Componentes centrales: manager, indexer y dashboard, con Filebeat para el envío al indexer.
 - Cuatro agentes observados: tfg-lnx01, tfg-dc01, tfg-fs01 y tfg-pc01.
-- Panel de administración: HTTPS en la IP de WAZ01. El certificado inicial requiere revisión de confianza; no se ha desplegado aquí una CA interna.
+- Panel de administración: HTTPS en la IP de WAZ01. Su certificado inicial sigue requiriendo revisión de confianza; no se ha sustituido por el certificado de la intranet. La CA nueva se ha utilizado únicamente para la intranet de LNX01.
 - Repositorio APT de Wazuh deshabilitado tras instalar para evitar actualizaciones descoordinadas. Las actualizaciones de Ubuntu no se deshabilitaron.
 - Planificar las actualizaciones de Wazuh entre componentes y agentes, revisando antes compatibilidad, respaldo y versión.
 - `wazuh-install-files.tar` y `wazuh-passwords.txt` contienen material sensible. Custodiarlos con acceso restringido; no subirlos al repositorio ni adjuntarlos a la memoria.
 - La contraseña inicial del panel no se registra en este repositorio. Guardarla en un gestor de contraseñas; no utilizarla en líneas de comandos que se publiquen.
+
+## HTTPS y CA de laboratorio
+
+- Detalles y caducidades: [HTTPS y reserva DHCP](https_y_reserva_dhcp.md).
+- La clave privada cifrada de la CA se conserva fuera del repositorio y no se copia al servidor web ni al cliente. No se ha acreditado un respaldo offline de esa clave.
+- La clave de Nginx permanece en `/etc/ssl/tfg-intranet/intranet.key.pem`, con permisos `600 root:root`. No lleva contraseña para permitir el arranque automático del servicio.
+- En PC01 se importa únicamente el certificado público de la CA, tras comparar su SHA-256 entre origen y destino, en `Cert:\LocalMachine\Root`.
+- No se ha añadido esa confianza al ordenador físico ni distribuido por GPO. No hay renovación automática ni servicio de revocación CRL/OCSP en esta PKI de laboratorio.
+- Revisar la caducidad antes de renovar, validar con `nginx -t`, recargar y comprobar HTTPS sin omitir la validación del certificado. No convertir `curl -k` en una comprobación de confianza.
+
+## Identidad de PC01 y ejecución de scripts
+
+- VM: TFG-PC01; Windows: PC-ADM01; agente Wazuh: tfg-pc01. IP reservada: `192.168.40.100`.
+- Conservar la reserva DHCP al utilizar reglas que identifican al cliente por IP. No ampliar permisos a toda OPT1 únicamente para ocultar un cambio de dirección.
+- Para la prueba autorizada se aplicó `RemoteSigned` solo a `Process`, guardando su valor anterior y restaurándolo en `finally`. La política efectiva final observada fue `Restricted`.
+- No se cambiaron GPO ni las políticas persistentes `CurrentUser`/`LocalMachine`, ni se utilizó `Bypass`.
+- Si una directiva administrada bloquea una ejecución posterior, detenerse y revisarla; no sustituir este procedimiento por una desactivación global de controles.
 
 ## Publicación
 

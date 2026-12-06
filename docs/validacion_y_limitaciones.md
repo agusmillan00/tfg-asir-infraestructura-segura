@@ -1,34 +1,58 @@
 # Control de validaciones y pendientes
 
+Revisión: 6 de diciembre de 2026. Se distinguen las pruebas de fases anteriores de las nuevas comprobaciones.
+
 ## Resultados del laboratorio
 
 | Prueba | Resultado / evidencia |
 |---|---|
 | SSH de LNX01 | Acceso por clave y directivas efectivas verificadas; captura 33 |
-| Intranet desde PC01 | DNS correcto, TCP 80 permitido y página personalizada visible; captura 34 |
-| SSH de LNX01 desde PC01 | TCP 22 devolvió False; resultado comunicado en la sesión |
+| Intranet HTTP desde PC01 | DNS y página comprobados inicialmente; captura 34. Actualmente HTTP redirige a HTTPS |
+| SSH de LNX01 desde PC01 | TCP 22 devuelve False en el script actualizado; captura 51 |
 | Wazuh | Cuatro agentes activos con sus IP; captura 35 |
 | Alerta SSH | Regla 5710, nivel 5, sobre tfg-lnx01; captura 36 |
 | Copia de FS01 | Versión recuperable en E:; captura 37 |
 | Archivo recuperado | Comparación SHA-256 correcta confirmada por el alumno; captura 38 a incorporar |
-| Operación de copias | Última copia correcta, próxima a las 20:00 y espacio del destino; captura 39 |
+| Operación inicial de copias | Estado, programación a las 20:00 y espacio disponible; captura 39 |
 | SSH de WAZ01 | Usuario, hostname y cuatro directivas efectivas; captura 40 |
-| TCP 22 / 443 de WAZ01 desde PC01 | Pendiente registrar los dos resultados explícitos antes de cerrar este control |
+| TCP 22 / 443 de WAZ01 desde PC01 | Ambos False, con Cumple=True; capturas 42 y 51. No atribuir la causa únicamente a una prueba TCP negativa |
+| Publicación Git | Push y sincronización de main con origin/main comprobados; captura 41 y commit posterior d4d42dd |
+| Copia automática de FS01 | 04/12/2026 20:00:03, resultado 0 y dos versiones; captura 43 |
+| Script de LNX01 previo a HTTPS | Ejecución correcta; captura 44 |
+| Script de WAZ01 | Servicios centrales, SSH y repositorio APT comprobados; captura 45 |
+| HTTPS local de la intranet | Certificado validado sin -k, HTTP 200 y contenido correcto; captura 46 |
+| Dirección de PC01 | Tras reservar y renovar, origen .100; acceso TCP a LNX01:443 y WAZ01:1514; captura 47 |
+| HTTPS desde el navegador de PC01 | Conexión segura con CA de laboratorio confiada; captura 48 |
+| Redirección HTTP a HTTPS | Respuesta 301 con Location HTTPS, seguida de 200; captura 49 |
+| Script actualizado de LNX01 | Servicios, SSH, redirección y contenido HTTPS correctos; captura 50 |
+| Script actualizado de PC01 | Siete pruebas TCP conformes y HTTPS 200 con contenido correcto; política restaurada a Restricted; captura 51 |
 
 El índice de evidencias señala qué capturas deben copiarse: este paquete no las contiene y no inventa sus bytes ni sus metadatos.
 
 ## Scripts de este repositorio
 
-Los scripts consolidan comandos de comprobación usados durante el despliegue. Su contenido puede revisarse y verificarse sintácticamente, pero no se ha ejecutado este paquete completo dentro de las VMs desde el asistente. Registrar después su ejecución real y el resultado. No alterar resultados esperados para hacer pasar un control fallido.
+Los scripts consolidan comandos usados durante el despliegue. Los ejecuta el alumno en sus VMs; el asistente revisa las salidas aportadas, sin disponer de acceso directo a esas máquinas.
+
+| Script | Estado observado |
+|---|---|
+| comprobar_lnx01.sh | Revisión HTTPS ejecutada correctamente el 06/12/2026; evidencia 50 |
+| comprobar_waz01.sh | Ejecutado correctamente el 06/12/2026; evidencia 45 |
+| Comprobar-SegmentacionPC01.ps1 | Revisión con HTTPS ejecutada correctamente el 06/12/2026; evidencia 51 |
+| Comprobar-CopiasFS01.ps1 | Pendiente registrar su ejecución completa; las consultas manuales de copias sí están comprobadas |
+| Validar-RestauracionFS01.ps1 | Pendiente registrar su ejecución completa; la comparación manual de hashes fue confirmada |
+
+No alterar resultados esperados para hacer pasar un control fallido. La corrección de la IP origen y la reserva DHCP se documentan como incidencias reales.
 
 ## Pendientes que no deben presentarse como terminados
 
-- HTTPS de la intranet: sigue en HTTP. Para un nombre interno `.test` hace falta una solución de confianza interna o redefinir el alcance; no asumir que ya existe un certificado público.
-- Política de administración del panel: comprobar las denegaciones desde PC01 y evaluar el acceso desde la LAN del host; no se implantó aquí un filtro de host adicional.
-- Secretos: comprobar custodia de claves privadas y del archivo de instalación de Wazuh, sin publicarlos.
+- HTTPS: implantado con CA propia, confiada únicamente en PC01. No hay confianza pública, renovación automática ni CRL/OCSP; no presentar la PKI como una implantación de producción.
+- Administración del panel: las pruebas TCP negativas desde PC01 están registradas. El host físico accede directamente a la LAN de servidores y no atraviesa OPT1; no se implantó aquí un filtro UFW adicional.
+- Secretos: la CA permanece cifrada fuera del repositorio y la clave del servidor en LNX01 con permisos 600 root:root. Revisar además custodia y respaldo del material sensible de Wazuh, sin publicarlo; no afirmar que existe una copia offline de las claves.
 - Retención: gestión por capacidad disponible, sin plazo fijo garantizado ni pruebas de agotamiento del destino.
 - Respaldo global: el procedimiento validado cubre datos de FS01, no AD ni todos los servidores.
-- Git: commits, remoto, visibilidad y acceso del tutor deben crearse y verificarse realmente. Este paquete no incluye historial ficticio.
+- Git: commits, remoto y push están comprobados. Falta confirmar acceso público sin autenticar y acceso del tutor; no se ha podido verificar externamente desde el asistente.
+- Scripts de FS01: registrar la ejecución de los dos archivos consolidados sin confundirla con las pruebas manuales ya realizadas.
+- Evidencias: comprobar los archivos realmente guardados e incorporar la selección revisada a la memoria; el índice del repositorio no incluye las imágenes automáticamente.
 - Memoria: actualizar inventario, diagramas, incidencias, horas reales y Word/PDF; mantener la coherencia con lo implantado.
 - Defensa: preparar la exposición de 10 minutos y preguntas.
 
