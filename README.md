@@ -1,9 +1,9 @@
 # Infraestructura empresarial segura — TFG ASIR
 
 Autor: Agustín Millán. Entorno de laboratorio en VMware.
-Estado documentado: 6 de diciembre de 2026.
+Estado documentado: 7 de diciembre de 2026.
 
-Repositorio de documentación, configuraciones revisadas y comprobaciones del laboratorio. No contiene máquinas virtuales, copias de seguridad, contraseñas ni claves privadas.
+Repositorio de documentación, configuraciones revisadas, scripts de comprobación y 52 capturas del laboratorio. No contiene máquinas virtuales, copias de seguridad, contraseñas ni claves privadas.
 
 ## Alcance implantado y validado
 
@@ -17,6 +17,8 @@ Repositorio de documentación, configuraciones revisadas y comprobaciones del la
 - Detección real de un intento SSH con usuario inexistente: regla 5710, nivel 5.
 - Copia diaria del volumen de datos de FS01 a un disco virtual separado; recuperación de un archivo a una ubicación alternativa y comparación SHA-256 realizada en el laboratorio.
 - Copia de FS01 del 6 de diciembre a las 20:00:10 comprobada con resultado 0 y cuatro versiones disponibles; programación diaria a las 20:00.
+- Publicación de las 52 capturas revisadas en `evidencias/`, conservando sus nombres y carpetas, mediante el commit `fd62605`.
+- Recuperación del commit `d4d42dd` desde GitHub en una copia independiente: README presente y copia recuperada limpia, sin cambiar la rama del repositorio original.
 
 Estos resultados no equivalen a una auditoría completa ni a una recuperación integral de toda la infraestructura. Las limitaciones se recogen en [validación y pendientes](docs/validacion_y_limitaciones.md).
 
@@ -29,7 +31,7 @@ Estos resultados no equivalen a una auditoría completa ni a una recuperación i
 | `config/ssh/` | Directivas de endurecimiento verificadas |
 | `scripts/linux/` | Comprobaciones de servicios, SSH y HTTPS; no aplican cambios |
 | `scripts/windows/` | Comprobaciones de segmentación, HTTPS, copias y restauración |
-| `evidencias/` | Instrucciones para incorporar capturas revisadas |
+| [`evidencias/`](evidencias/) | 52 capturas revisadas, numeradas y organizadas por bloques; [índice completo](docs/evidencias.md) |
 
 ## Uso seguro
 
@@ -55,8 +57,8 @@ sudo bash comprobar_waz01.sh
 .\Comprobar-SegmentacionPC01.ps1
 
 # En FS01, PowerShell como administrador:
-.\Comprobar-CopiasFS01.ps1
-.\Validar-RestauracionFS01.ps1
+powershell.exe -NoProfile -File ".\Comprobar-CopiasFS01.ps1"
+powershell.exe -NoProfile -File ".\Validar-RestauracionFS01.ps1"
 ```
 
 No se debe deshabilitar globalmente la política de ejecución de PowerShell para ejecutar estos archivos. Si la política los bloquea, revisar la procedencia y aplicar el procedimiento autorizado del laboratorio.
@@ -79,6 +81,8 @@ Inicialicé el repositorio durante la consolidación de la documentación. El hi
 
 Repositorio del proyecto: [agusmillan00/tfg-asir-infraestructura-segura](https://github.com/agusmillan00/tfg-asir-infraestructura-segura).
 
-La rama `main` está sincronizada con `origin/main` tras la publicación del commit `d4d42dd` sobre HTTPS y DHCP. Los commits anteriores incluyen `8ea4157` (documentación y comprobaciones iniciales) y `e9b14b5` (corrección de la lectura de la IP origen). Son referencias históricas reales, no una lista que deba mantenerse como el último commit después de cada cambio.
+Los commits `8ea4157` y `e9b14b5` recogen la documentación inicial y la corrección de la lectura de la IP origen; `d4d42dd`, HTTPS y DHCP; `90d0937`, la actualización documental; `c859959`, las validaciones de FS01 y el acceso público; `4f7e10b`, la revisión de redacción; y `fd62605`, la publicación de las 52 capturas. Son referencias históricas, no una indicación permanente del último commit.
 
-Publiqué la actualización documental en el commit `90d0937`, con `main` sincronizada y árbol limpio. El 6 de diciembre comprobé que podía consultar los archivos y el README desde una ventana de incógnito sin iniciar sesión. La lectura pública quedó verificada; la entrega del enlace y su revisión por el tutor se gestionan por separado.
+El 6 de diciembre comprobé la lectura pública de los archivos y del README en una ventana de incógnito sin iniciar sesión. El 7 de diciembre recuperé desde GitHub el commit `d4d42ddcc00aab59ddf7d40e1b4615d28bc5fe48` en una carpeta temporal independiente y comprobé el README y el estado limpio de esa copia. Al cerrar la comprobación, el repositorio original quedó sincronizado con `origin/main` y con el directorio de trabajo limpio. El procedimiento, el resultado y sus límites están en el [control de validaciones](docs/validacion_y_limitaciones.md).
+
+La entrega del enlace y su revisión por el tutor se gestionan por separado. La recuperación de archivos versionados no sustituye las copias de las máquinas virtuales ni de sus datos.
